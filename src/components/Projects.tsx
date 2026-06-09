@@ -1,90 +1,86 @@
+import AnimateIn from './AnimateIn'
+
 const projects = [
   {
-    title: 'CPaaS Dashboard Platform',
+    title: 'CPaaS Operator Dashboard',
     company: 'Oriserve',
-    desc: 'Full-stack SaaS operator dashboard with workspace-based multi-tenancy, RBAC, phone number provisioning, real-time call analytics, live trunk monitoring, and an in-browser Agentic AI voicebot demo. Reduced client onboarding time by 70%.',
-    tech: ['React', 'Vite', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'WebSockets'],
-    stats: '4L+ daily calls',
-    color: '#4f8ef7',
+    desc: 'Full-stack SaaS dashboard with workspace multi-tenancy, RBAC, real-time call analytics, live trunk monitoring, and in-browser AI voicebot demo. Cut client onboarding time by 70%.',
+    tech: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'WebSockets'],
+    stat: '4L+ daily calls',
   },
   {
     title: 'Distributed Dialer Service',
     company: 'Oriserve',
-    desc: 'Three-service distributed dialer: BullMQ/Redis queueing with 3-second pulse orchestration, Asterisk PBX call origination across a load-balanced multi-node cluster, and WebSocket media streaming to AI voice agents.',
-    tech: ['Node.js', 'BullMQ', 'Redis', 'Asterisk', 'WebSockets', 'Docker'],
-    stats: '50% fewer call failures',
-    color: '#22d3ee',
+    desc: 'Three-service architecture: BullMQ/Redis pulse orchestrator, load-balanced Asterisk PBX cluster, and WebSocket media streaming to AI voice agents.',
+    tech: ['Node.js', 'BullMQ', 'Redis', 'Asterisk', 'Docker'],
+    stat: '−50% call failures',
   },
   {
     title: 'Browser-Based CCaaS SDK',
     company: 'Oriserve',
-    desc: 'Browser-native agent communication SDK using JsSIP, WebRTC, and SIP-over-WebSocket with dynamic endpoint provisioning via Asterisk Sorcery/PJSIP. Reduced provisioning effort by ~80%.',
-    tech: ['JsSIP', 'WebRTC', 'SIP-over-WebSocket', 'PJSIP', 'Asterisk'],
-    stats: '~80% less provisioning',
-    color: '#7c3aed',
+    desc: 'JsSIP + WebRTC + SIP-over-WebSocket SDK with dynamic endpoint provisioning. Agents authenticate, join queues, and handle calls entirely from the browser.',
+    tech: ['JsSIP', 'WebRTC', 'PJSIP', 'Asterisk'],
+    stat: '~80% less provisioning',
   },
   {
     title: 'AI Bookkeeper & AI-PMS',
     company: 'Finanshels',
-    desc: 'End-to-end Agentic AI systems for automated financial data extraction, categorization, and bookkeeping. Includes automated bank statement parsing from PDFs and spreadsheets using LangChain orchestration pipelines.',
-    tech: ['NestJS', 'LangChain', 'FastAPI', 'NextJS', 'OpenRouter', 'PostgreSQL'],
-    stats: '~75% faster processing',
-    color: '#4f8ef7',
+    desc: 'End-to-end agentic systems for financial data extraction, categorization, and bookkeeping from PDFs and spreadsheets using LangChain orchestration.',
+    tech: ['NestJS', 'LangChain', 'FastAPI', 'OpenRouter'],
+    stat: '~75% faster processing',
   },
   {
     title: 'VoiceBot Infrastructure',
     company: 'Yellow.ai',
-    desc: 'Optimized AI-driven voice bot systems and built a custom SSML-to-text parser for benchmarking production TTS services across enterprise voice bot deployments.',
-    tech: ['Asterisk', 'Golang', 'Kamailio', 'Docker', 'SIP'],
-    stats: '~30% throughput boost',
-    color: '#22d3ee',
+    desc: 'Optimized enterprise voice bot systems and built a custom SSML-to-text parser for systematic TTS benchmarking across deployments.',
+    tech: ['Asterisk', 'Golang', 'Kamailio', 'Docker'],
+    stat: '+30% throughput',
   },
   {
     title: 'GitHub Projects',
     company: 'Personal',
-    desc: 'Sample project placeholder — open source and personal projects coming soon. Check back or view GitHub profile for latest work.',
-    tech: ['Various'],
-    stats: 'Coming soon',
-    color: '#7c3aed',
+    desc: 'Open source and personal projects — coming soon.',
+    tech: [],
+    stat: 'Coming soon',
     placeholder: true,
   },
 ]
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative z-10">
-      <div className="section-container">
-        <p className="text-[#4f8ef7] text-sm tracking-[0.4em] uppercase mb-4">· things i've built ·</p>
-        <h2 className="font-display text-5xl md:text-6xl tracking-widest text-white mb-16">PROJECTS</h2>
+    <section id="projects" className="max-w-5xl mx-auto px-6 py-28 border-t border-[#1a1a1a]">
+      <AnimateIn>
+        <p className="text-xs text-[#555] tracking-widest uppercase mb-10">Projects</p>
+      </AnimateIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <div
-              key={i}
-              className={`bg-[#080f1f] border rounded-2xl p-6 flex flex-col transition-all hover:shadow-lg group ${p.placeholder ? 'border-dashed border-[#4f8ef7]/10 opacity-60' : 'border-[#4f8ef7]/10 hover:border-[#4f8ef7]/30'}`}
-              style={{ '--glow': p.color } as React.CSSProperties}
-            >
-              <div className="flex items-start justify-between mb-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {projects.map((p, i) => (
+          <AnimateIn key={i} delay={i * 0.06}>
+            <div className={`h-full flex flex-col p-5 rounded-2xl border transition-all group ${
+              p.placeholder
+                ? 'border-dashed border-[#1a1a1a] opacity-40'
+                : 'bg-[#111] border-[#1f1f1f] hover:border-[#2a2a2a] hover:bg-[#131313]'
+            }`}>
+              <div className="flex items-start justify-between gap-2 mb-3">
                 <div>
-                  <h3 className="font-semibold text-white text-lg leading-snug">{p.title}</h3>
-                  <p className="text-sm mt-1" style={{ color: p.color }}>{p.company}</p>
+                  <p className="text-white font-medium text-sm">{p.title}</p>
+                  <p className="text-[#444] text-xs mt-0.5">{p.company}</p>
                 </div>
-                <span className="text-xs px-2 py-1 rounded-full border whitespace-nowrap"
-                  style={{ color: p.color, borderColor: `${p.color}30`, background: `${p.color}10` }}>
-                  {p.stats}
+                <span className="text-xs text-accent bg-accent/10 px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+                  {p.stat}
                 </span>
               </div>
-              <p className="text-slate-400 text-sm leading-relaxed flex-1 mb-5">{p.desc}</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="text-[#666] text-sm leading-relaxed flex-1 mb-4">{p.desc}</p>
+              <div className="flex flex-wrap gap-1.5">
                 {p.tech.map(t => (
-                  <span key={t} className="text-xs px-2 py-1 bg-white/5 text-slate-400 rounded border border-white/10">
+                  <span key={t} className="text-xs px-2 py-0.5 bg-[#161616] border border-[#222] text-[#555] rounded">
                     {t}
                   </span>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
+          </AnimateIn>
+        ))}
       </div>
     </section>
   )

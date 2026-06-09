@@ -1,59 +1,39 @@
-const skillGroups = [
-  {
-    category: 'Frontend',
-    icon: '🖥️',
-    skills: ['React', 'Next.js', 'Vite', 'TypeScript', 'Tailwind CSS', 'Streamlit', 'HTML/CSS', 'Webflow'],
-  },
-  {
-    category: 'Backend / Systems',
-    icon: '⚙️',
-    skills: ['Node.js', 'Express', 'NestJS', 'FastAPI', 'MongoDB', 'PostgreSQL', 'Redis', 'BullMQ', 'WebSockets', 'REST APIs', 'Docker', 'CI/CD', 'AWS'],
-  },
-  {
-    category: 'Voice / Telephony',
-    icon: '📡',
-    skills: ['Asterisk PBX', 'PJSIP', 'AMI', 'ARI', 'SIP Trunking', 'WebRTC', 'RTP/SRTP', 'JsSIP', 'Kamailio', 'SIP-over-WebSocket', 'CCaaS'],
-  },
-  {
-    category: 'AI / Agentic',
-    icon: '🤖',
-    skills: ['LangChain', 'Agentic AI', 'OpenAI APIs', 'RAG Pipelines', 'STT/TTS', 'AI Voice Agents', 'Prompt Engineering'],
-  },
-  {
-    category: 'Languages',
-    icon: '💻',
-    skills: ['JavaScript', 'TypeScript', 'Python', 'Golang', 'C++', 'SQL', 'Bash', 'Linux'],
-  },
+import AnimateIn from './AnimateIn'
+
+const groups = [
+  { label: 'Frontend', skills: ['React', 'Next.js', 'Vite', 'TypeScript', 'Tailwind CSS', 'Streamlit', 'Webflow'] },
+  { label: 'Backend', skills: ['Node.js', 'NestJS', 'Express', 'FastAPI', 'MongoDB', 'PostgreSQL', 'Redis', 'BullMQ', 'REST APIs', 'WebSockets'] },
+  { label: 'Infrastructure', skills: ['Docker', 'AWS', 'CI/CD', 'Linux', 'Bash'] },
+  { label: 'Voice & Telephony', skills: ['Asterisk PBX', 'PJSIP', 'AMI', 'ARI', 'SIP Trunking', 'WebRTC', 'RTP/SRTP', 'JsSIP', 'Kamailio', 'SIP-over-WebSocket', 'CCaaS'] },
+  { label: 'AI & Agentic', skills: ['LangChain', 'Agentic AI', 'OpenAI APIs', 'RAG Pipelines', 'STT/TTS', 'AI Voice Agents', 'Prompt Engineering'] },
+  { label: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'Golang', 'C++', 'SQL'] },
 ]
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative z-10">
-      <div className="section-container">
-        <p className="text-[#4f8ef7] text-sm tracking-[0.4em] uppercase mb-4">· technical arsenal ·</p>
-        <h2 className="font-display text-5xl md:text-6xl tracking-widest text-white mb-16">MY SKILLS</h2>
+    <section id="skills" className="max-w-5xl mx-auto px-6 py-28 border-t border-[#1a1a1a]">
+      <AnimateIn>
+        <p className="text-xs text-[#555] tracking-widest uppercase mb-10">Skills</p>
+      </AnimateIn>
 
-        <div className="space-y-10">
-          {skillGroups.map(group => (
-            <div key={group.category}>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-xl">{group.icon}</span>
-                <h3 className="text-[#22d3ee] font-semibold tracking-wider uppercase text-sm">{group.category}</h3>
-                <div className="flex-1 h-px bg-[#4f8ef7]/10" />
-              </div>
-              <div className="flex flex-wrap gap-3">
-                {group.skills.map(skill => (
+      <div className="grid md:grid-cols-2 gap-8">
+        {groups.map((g, i) => (
+          <AnimateIn key={g.label} delay={i * 0.07}>
+            <div>
+              <p className="text-[#444] text-xs uppercase tracking-widest mb-3">{g.label}</p>
+              <div className="flex flex-wrap gap-2">
+                {g.skills.map(s => (
                   <span
-                    key={skill}
-                    className="px-4 py-2 bg-[#080f1f] border border-[#4f8ef7]/15 rounded-full text-sm text-slate-300 hover:border-[#4f8ef7]/50 hover:text-[#4f8ef7] hover:shadow-[0_0_15px_rgba(79,142,247,0.15)] transition-all cursor-default"
+                    key={s}
+                    className="text-sm px-3 py-1.5 bg-[#111] border border-[#1f1f1f] text-[#888] rounded-lg hover:border-[#333] hover:text-white transition-all cursor-default"
                   >
-                    {skill}
+                    {s}
                   </span>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
+          </AnimateIn>
+        ))}
       </div>
     </section>
   )

@@ -1,49 +1,78 @@
+import { motion } from 'framer-motion'
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.65, delay, ease: 'easeOut' as const },
+})
+
 export default function Hero() {
   return (
-    <section id="hero" className="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6">
-      {/* Glow orb */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#4f8ef7]/5 blur-3xl pointer-events-none" />
+    <section id="hero" className="min-h-screen flex flex-col justify-center max-w-5xl mx-auto px-6 pt-24 pb-16">
+      <motion.p {...fade(0.1)} className="text-[#555] text-base mb-3 font-medium">
+        Hi, I'm
+      </motion.p>
 
-      <p className="text-[#4f8ef7] text-sm tracking-[0.4em] uppercase mb-6 font-medium">
-        · a message from new delhi ·
-      </p>
+      <motion.h1 {...fade(0.2)} className="font-display font-extrabold text-6xl md:text-8xl lg:text-9xl leading-none tracking-tight text-white mb-4">
+        Yash Sethi.
+      </motion.h1>
 
-      <h1 className="font-display text-7xl md:text-[10rem] leading-none tracking-widest text-white mb-4">
-        I AM YASH
-      </h1>
+      <motion.p {...fade(0.35)} className="text-xl md:text-2xl text-[#777] font-light mb-5 max-w-2xl leading-snug">
+        Software Engineer — {' '}
+        <span className="text-[#bbb] font-normal">full-stack</span>,{' '}
+        <span className="text-[#bbb] font-normal">distributed systems</span>, and{' '}
+        <span className="text-[#bbb] font-normal">applied AI</span>.
+      </motion.p>
 
-      <h2 className="font-display text-2xl md:text-4xl tracking-[0.2em] text-[#22d3ee] mb-8">
-        FULL-STACK ENGINEER · VOICE AI · REAL-TIME SYSTEMS
-      </h2>
+      <motion.p {...fade(0.42)} className="text-[#555] text-base max-w-xl leading-relaxed mb-10">
+        2+ years shipping production infrastructure — high-throughput distributed dialers,
+        real-time media pipelines, agentic AI systems, and scalable backend platforms.
+      </motion.p>
 
-      <p className="max-w-xl text-slate-400 text-base leading-relaxed mb-12">
-        Building distributed communication platforms, real-time voice AI pipelines,
-        and agentic systems. Currently architecting CPaaS-grade infrastructure
-        processing <span className="text-[#4f8ef7] font-semibold">4 lakh+ daily calls</span> at Oriserve.
-      </p>
-
-      <div className="flex gap-4 flex-wrap justify-center">
+      <motion.div {...fade(0.55)} className="flex flex-wrap gap-3 items-center">
         <a
           href="#experience"
-          className="px-8 py-3 bg-[#4f8ef7] text-white font-semibold rounded-full hover:bg-[#3a7ae8] transition-all hover:shadow-[0_0_30px_rgba(79,142,247,0.5)] text-sm tracking-wider uppercase"
+          className="px-6 py-2.5 bg-white text-black text-sm font-medium rounded-full hover:bg-[#e5e5e5] transition-colors"
         >
-          View My Work
+          View my work
         </a>
         <a
           href="#contact"
-          className="px-8 py-3 border border-[#4f8ef7]/40 text-[#4f8ef7] font-semibold rounded-full hover:border-[#4f8ef7] hover:bg-[#4f8ef7]/10 transition-all text-sm tracking-wider uppercase"
+          className="px-6 py-2.5 border border-[#333] text-[#aaa] text-sm font-medium rounded-full hover:border-[#555] hover:text-white transition-all"
         >
-          Contact Me
+          Get in touch
         </a>
-      </div>
+        <a
+          href="https://linkedin.com/in/yash-sethi-1a08311a0"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-6 py-2.5 text-[#555] text-sm hover:text-white transition-colors"
+        >
+          LinkedIn ↗
+        </a>
+      </motion.div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-slate-500 text-xs tracking-widest uppercase">Scroll</span>
-        <svg className="w-5 h-5 text-[#4f8ef7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        style={{ originX: 0 }}
+        className="mt-20 h-px bg-gradient-to-r from-[#2a2a2a] via-[#333] to-transparent"
+      />
+
+      <motion.div {...fade(0.8)} className="mt-10 flex flex-wrap gap-10">
+        {[
+          { value: '2+', label: 'Years of experience' },
+          { value: '4L+', label: 'Daily calls at scale' },
+          { value: '5+', label: 'Companies shipped for' },
+          { value: '9.5', label: 'BTech GPA' },
+        ].map(s => (
+          <div key={s.label}>
+            <div className="text-white font-display font-bold text-2xl">{s.value}</div>
+            <div className="text-[#444] text-xs mt-0.5">{s.label}</div>
+          </div>
+        ))}
+      </motion.div>
     </section>
   )
 }
