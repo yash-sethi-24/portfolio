@@ -37,12 +37,13 @@ const projects = [
     stat: '+30% throughput',
   },
   {
-    title: 'GitHub Projects',
+    title: 'More on GitHub',
     company: 'Personal',
-    desc: 'Open source and personal projects — coming soon.',
+    desc: 'Check out my GitHub profile for open source work, experiments, and personal projects.',
     tech: [],
-    stat: 'Coming soon',
+    stat: '↗ View profile',
     placeholder: true,
+    link: 'https://github.com/yash-sethi-24',
   },
 ]
 
@@ -56,11 +57,19 @@ export default function Projects() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {projects.map((p, i) => (
           <AnimateIn key={i} delay={i * 0.06}>
-            <div className={`h-full flex flex-col p-5 rounded-2xl border transition-all group ${
-              p.placeholder
-                ? 'border-dashed border-[#1a1a1a] opacity-40'
-                : 'bg-[#111] border-[#1f1f1f] hover:border-[#2a2a2a] hover:bg-[#131313]'
-            }`}>
+            {p.link ? (
+              <a href={p.link} target="_blank" rel="noopener noreferrer" className="h-full flex flex-col p-5 rounded-2xl border border-dashed border-[#1f1f1f] hover:border-[#333] hover:bg-[#0f0f0f] transition-all group">
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <p className="text-white font-medium text-sm group-hover:text-accent transition-colors">{p.title}</p>
+                    <p className="text-[#444] text-xs mt-0.5">{p.company}</p>
+                  </div>
+                  <span className="text-xs text-accent bg-accent/10 px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">{p.stat}</span>
+                </div>
+                <p className="text-[#555] text-sm leading-relaxed">{p.desc}</p>
+              </a>
+            ) : (
+            <div className={`h-full flex flex-col p-5 rounded-2xl border transition-all group bg-[#111] border-[#1f1f1f] hover:border-[#2a2a2a] hover:bg-[#131313]`}>
               <div className="flex items-start justify-between gap-2 mb-3">
                 <div>
                   <p className="text-white font-medium text-sm">{p.title}</p>
@@ -79,6 +88,7 @@ export default function Projects() {
                 ))}
               </div>
             </div>
+            )}
           </AnimateIn>
         ))}
       </div>
